@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POSER! Skateboarding | Store</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #fff; }
+  button, input { font-family: Arial, Helvetica, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { opacity: 0.7; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+  /* Header */
+  header { background: #111; color: #fff; position: sticky; top: 0; z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 14px 30px; }
+  .logo { font-style: italic; font-weight: bold; font-size: 20px; letter-spacing: 3px; }
+  nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; text-transform: uppercase; }
+  .tools { display: flex; gap: 18px; font-size: 13px; text-transform: uppercase; }
+
+  /* Centre the header links on desktop */
+  .bar { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .tools { justify-self: end; }
+
+  /* Image placeholders: swap these for <img> or <video> later */
+  .ph {
+    display: flex; align-items: center; justify-content: center;
+    background-color: #e4e4e4; border: 1px solid #ccc; color: #666; font-size: 13px;
+    background-image:
+      linear-gradient(to top right, transparent calc(50% - 1px), #bbb, transparent calc(50% + 1px)),
+      linear-gradient(to top left, transparent calc(50% - 1px), #bbb, transparent calc(50% + 1px));
+  }
+  .ph span { background: #e4e4e4; padding: 4px 8px; }
+  .square { aspect-ratio: 1 / 1; }
+  .wide { aspect-ratio: 17 / 10; }
+
+  /* 1. Hero */
+  .hero { position: relative; height: 560px; }
+  .hero > .hero-bg { position: absolute; inset: 0; align-items: flex-start; padding-top: 30px; }
+  .hero-centre { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 280px; height: 280px; }
+  img.hero-centre { object-fit: contain; }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .play { position: absolute; left: 30px; bottom: 30px; width: 40px; height: 40px; background: #fff; border: 1px solid #999; cursor: pointer; font-size: 16px; }
+
+  /* 2 and 4. Card grids */
+  .grid { display: grid; gap: 20px; }
+  .four { grid-template-columns: repeat(4, 1fr); }
+  .three { grid-template-columns: repeat(3, 1fr); }
+  section { padding-top: 50px; scroll-margin-top: 60px; }
+  .section-title { font-size: 18px; text-transform: uppercase; margin-bottom: 18px; }
+  .card h3 { font-size: 15px; margin-top: 10px; }
+  .card p { font-size: 13px; color: #777; margin-top: 4px; }
+
+  /* 3. Magazine */
+  .magazine { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .magazine > .ph { aspect-ratio: 6 / 5; }
+  .eyebrow { color: #777; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; }
+  .magazine h2 { font-size: 40px; text-transform: uppercase; margin: 10px 0 16px; line-height: 1.1; }
+  .magazine p.body { color: #555; line-height: 1.6; margin-bottom: 20px; }
+  .button { display: block; background: #111; color: #fff; text-align: center; padding: 14px; border: 0; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+
+  /* 5. Newsletter */
+  .newsletter { background: #e6e6e6; text-align: center; padding: 40px 20px; margin-top: 40px; }
+  .newsletter p { margin: 8px 0 16px; color: #555; font-size: 14px; }
+  .newsletter input { width: 260px; max-width: 100%; padding: 10px; border: 1px solid #aaa; }
+  .newsletter .button { display: inline-block; padding: 11px 20px; }
+
+  /* Footer */
+  .strip { text-align: center; font-size: 12px; text-transform: uppercase; padding: 8px; border-bottom: 1px solid #ccc; }
+  footer { padding: 36px 0 24px; font-size: 13px; }
+  .columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  footer h4 { text-transform: uppercase; margin-bottom: 10px; }
+  footer ul { list-style: none; line-height: 2; color: #555; }
+  .legal { border-top: 1px solid #ddd; margin-top: 30px; padding-top: 20px; color: #777; text-align: center; }
+
+  .product { display: flex; flex-direction: column; }
+  .product .card { flex: 1; }
+  .add { margin-top: 10px; padding: 11px; font-size: 12px; }
+
+  /* Basket sidebar */
+  .shade { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.5); opacity: 0; visibility: hidden; transition: 0.3s; }
+  .basket { position: fixed; top: 0; right: 0; bottom: 0; z-index: 31; width: 380px; max-width: 100%; background: #fff; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: 0.3s; }
+  body.basket-open { overflow: hidden; }
+  .basket-open .shade { opacity: 1; visibility: visible; }
+  .basket-open .basket { transform: none; visibility: visible; }
+  .basket-head { display: flex; justify-content: space-between; align-items: center; background: #111; color: #fff; padding: 16px 20px; }
+  .basket-head h2 { font-size: 16px; text-transform: uppercase; }
+  .close { background: none; border: 0; color: inherit; font-size: 26px; cursor: pointer; padding: 0 6px; }
+  .items { flex: 1; overflow-y: auto; padding: 0 20px; list-style: none; }
+  .items li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid #ddd; font-size: 14px; }
+  .items .ph { width: 70px; height: 70px; flex: none; }
+  .items .info { flex: 1; }
+  .items .empty { color: #777; border: 0; justify-content: center; padding: 40px 0; }
+  .qty { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+  .qty button { width: 28px; height: 28px; background: #fff; border: 1px solid #999; cursor: pointer; }
+  .basket-foot { padding: 20px; border-top: 1px solid #ddd; }
+  .total { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; }
+  .note { font-size: 12px; color: #777; margin-bottom: 14px; }
+  .basket-foot .button { width: 100%; }
+
+  /* Magazine page: hidden until "Read the latest issue" is clicked */
+  #latest-issue { display: none; position: fixed; inset: 0; z-index: 20; background: #fff; overflow-y: auto; }
+  #latest-issue:target { display: block; }
+  .mag-bar { background: #111; color: #fff; padding: 18px 30px; font-size: 13px; text-transform: uppercase; }
+  .viewer { display: flex; flex-direction: column; align-items: center; padding: 30px 20px; }
+  .viewer .ph { width: min(100%, 600px, calc((100vh - 200px) * 0.75)); aspect-ratio: 3 / 4; }
+  .pager { display: flex; gap: 16px; margin-top: 20px; }
+  .pager .button { width: 130px; }
+  .pager .button:disabled { opacity: 0.3; cursor: default; }
+
+  .outline { background: #fff; color: #111; border: 1px solid #111; }
+  .view { margin-top: 10px; padding: 10px; font-size: 12px; }
+
+  /* Product page */
+  #item { display: none; position: fixed; inset: 0; z-index: 20; background: #fff; overflow-y: auto; }
+  #item.open { display: block; }
+  .item-back { display: inline-block; margin-top: 24px; padding: 11px 28px; font-size: 12px; }
+  .wrap.item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding-top: 24px; padding-bottom: 60px; }
+  .main-image { aspect-ratio: 1 / 1; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .thumbs button { padding: 0; border: 0; background: none; cursor: pointer; }
+  .thumbs .ph { aspect-ratio: 3 / 2; }
+  .thumbs .selected .ph { border: 2px solid #111; }
+  .item-grid h2 { font-size: 32px; text-transform: uppercase; margin: 10px 0; }
+  .price { font-size: 20px; font-weight: bold; padding-bottom: 18px; border-bottom: 1px solid #ccc; }
+  .description { color: #555; line-height: 1.6; margin: 18px 0; }
+  .options { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 20px; }
+  .options button { min-width: 58px; height: 44px; padding: 0 8px; background: #fff; border: 1px solid #888; cursor: pointer; }
+  .options .selected { background: #111; color: #fff; border-color: #111; }
+  .item-grid .big { width: 100%; padding: 18px; margin-bottom: 16px; font-size: 14px; }
+  details { border-bottom: 1px solid #ddd; padding: 15px 0; font-size: 14px; }
+  details:first-of-type { border-top: 1px solid #ddd; margin-top: 10px; }
+  summary { cursor: pointer; font-weight: bold; }
+  details p { color: #555; line-height: 1.6; margin-top: 10px; }
+  @media (max-width: 800px) {
+    .wrap.item-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 18px; }
+  }
+
+  .menu-button { display: none; background: none; border: 1px solid #777; color: #fff; padding: 10px 14px; font-size: 13px; text-transform: uppercase; cursor: pointer; }
+
+  /* Tablets and phones: the links move into a Menu button */
+  @media (max-width: 1100px) {
+    .bar { display: flex; padding: 12px 20px; }
+    .menu-button { display: block; }
+    nav, .tools { display: none; width: 100%; flex-direction: column; gap: 0; }
+    header.open nav, header.open .tools { display: flex; }
+    header.open { max-height: 100vh; overflow-y: auto; }
+    nav a, .tools a { text-align: center; padding: 13px 0; border-top: 1px solid #333; }
+    footer li a { display: inline-block; padding: 5px 0; }
+    .newsletter input { font-size: 16px; }
+    .hero { height: 460px; }
+    .magazine { gap: 28px; }
+    .magazine h2 { font-size: 30px; }
+  }
+
+  /* Small tablets */
+  @media (max-width: 800px) {
+    .four, .columns { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Phones */
+  @media (max-width: 600px) {
+    .wrap { padding: 0 18px; }
+    .three, .magazine { grid-template-columns: 1fr; }
+    .hero { height: 380px; }
+    .hero-centre { width: 190px; height: 190px; }
+    .play { left: 18px; bottom: 18px; width: 44px; height: 44px; }
+    .newsletter input, .newsletter .button { display: block; width: 100%; margin-top: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">POSER!</a>
+    <button class="menu-button" aria-expanded="false">Menu</button>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#shop">Decks</a>
+      <a href="#shop">Clothing</a>
+      <a href="#shop">Accessories</a>
+      <a href="#magazine">Magazine</a>
+      <a href="#more">Team</a>
+    </nav>
+    <div class="tools">
+      <a href="#">Search</a>
+      <a href="#">Account</a>
+      <a href="#" class="basket-link">Basket (0)</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. HERO: replace the background with a <video> and the centre box with your logo -->
+  <div class="hero">
+    <div class="ph hero-bg"><span>Background video</span></div>
+    <video class="hero-video" src="media/POSER_video.mp4" autoplay muted loop playsinline></video>
+    <img class="hero-centre" src="media/logo-spin.gif" alt="POSER! spinning logo">
+    <button class="play" type="button" aria-label="Play video">&#9654;</button>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 2. PRODUCTS -->
+    <section id="shop">
+      <h2 class="section-title">New Arrivals</h2>
+      <div class="grid four">
+<div class="product">
+      <a class="card" href="#">
+        <div class="ph square"><span>Product image</span></div>
+        <h3>Street Logo Deck</h3>
+        <p>£55.00</p>
+      </a>
+<a class="button outline view" href="#item-0">View item</a>
+<button class="button add" type="button">Add to basket</button></div>
+<div class="product">
+      <a class="card" href="#">
+        <div class="ph square"><span>Product image</span></div>
+        <h3>Heavyweight Hoodie</h3>
+        <p>£60.00</p>
+      </a>
+<a class="button outline view" href="#item-1">View item</a>
+<button class="button add" type="button">Add to basket</button></div>
+<div class="product">
+      <a class="card" href="#">
+        <div class="ph square"><span>Product image</span></div>
+        <h3>52mm Park Wheels</h3>
+        <p>£32.00</p>
+      </a>
+<a class="button outline view" href="#item-2">View item</a>
+<button class="button add" type="button">Add to basket</button></div>
+<div class="product">
+      <a class="card" href="#">
+        <div class="ph square"><span>Product image</span></div>
+        <h3>Everyday Cap</h3>
+        <p>£22.00</p>
+      </a>
+<a class="button outline view" href="#item-3">View item</a>
+<button class="button add" type="button">Add to basket</button></div>
+      </div>
+    </section>
+
+    <!-- 3. MAGAZINE -->
+    <section id="magazine" class="magazine">
+      <div class="ph "><span>Magazine cover / spread</span></div>
+      <div>
+        <p class="eyebrow">Poser! Magazine &middot; Issue 01</p>
+        <h2>See the latest issue</h2>
+        <p class="body">Rider interviews, street photography, new tricks and the spots worth travelling for. Our magazine covers the people and places that keep skateboarding moving.</p>
+        <a class="button" href="#latest-issue">Read the latest issue</a>
+      </div>
+    </section>
+
+    <!-- 4. FEATURES -->
+    <section id="more">
+      <h2 class="section-title">More From Poser!</h2>
+      <div class="grid three">
+      <a class="card" href="#">
+        <div class="ph wide"><span>Image</span></div>
+        <h3>Meet the Team</h3>
+        <p>Watch our riders</p>
+      </a>
+      <a class="card" href="#">
+        <div class="ph wide"><span>Image</span></div>
+        <h3>Deck Guide</h3>
+        <p>Find your size</p>
+      </a>
+      <a class="card" href="#">
+        <div class="ph wide"><span>Image</span></div>
+        <h3>Local Spots</h3>
+        <p>Where we skate</p>
+      </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 5. NEWSLETTER -->
+  <div class="newsletter">
+    <h2>Join the Crew</h2>
+    <p>Get news on new drops, events and magazine issues.</p>
+    <form onsubmit="return false">
+      <input type="email" placeholder="Your email address" aria-label="Email address">
+      <button class="button" type="submit">Sign up</button>
+    </form>
+  </div>
+
+</main>
+
+<div class="strip">Free UK delivery on orders over £50</div>
+
+<footer>
+  <div class="wrap">
+    <div class="columns">
+      <div><h4>Shop</h4><ul><li><a href="#shop">Decks</a></li><li><a href="#shop">Wheels &amp; Trucks</a></li><li><a href="#shop">Clothing</a></li><li><a href="#shop">Accessories</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact Us</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#">Our Story</a></li><li><a href="#more">The Team</a></li><li><a href="#magazine">Magazine</a></li><li><a href="#">Stockists</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">TikTok</a></li></ul></div>
+    </div>
+    <p class="legal">&copy; 2026 Poser! Skateboarding &middot; Privacy Policy &middot; Terms &amp; Conditions</p>
+  </div>
+</footer>
+
+<!-- MAGAZINE PAGE -->
+<div id="latest-issue">
+  <div class="mag-bar"><a href="#magazine">Back to store</a></div>
+  <div class="viewer">
+    <div class="ph mag-page"><span>Magazine cover</span></div>
+    <div class="pager">
+      <button class="button mag-back" type="button" disabled>Back</button>
+      <button class="button mag-next" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT PAGE: opened by the "View item" buttons -->
+<div id="item">
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">POSER!</a>
+    <button class="menu-button" aria-expanded="false">Menu</button>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#shop">Decks</a>
+      <a href="#shop">Clothing</a>
+      <a href="#shop">Accessories</a>
+      <a href="#magazine">Magazine</a>
+      <a href="#more">Team</a>
+    </nav>
+    <div class="tools">
+      <a href="#">Search</a>
+      <a href="#">Account</a>
+      <a href="#" class="basket-link">Basket (0)</a>
+    </div>
+  </div>
+</header>
+  <div class="wrap"><button class="button outline item-back" type="button">Back</button></div>
+  <div class="wrap item-grid">
+    <div>
+      <div class="ph main-image"><span>Product image</span></div>
+      <div class="thumbs"><button type="button" data-view="Front"><div class="ph "><span>View 1</span></div></button><button type="button" data-view="Back"><div class="ph "><span>View 2</span></div></button><button type="button" data-view="Detail"><div class="ph "><span>View 3</span></div></button></div>
+    </div>
+    <div>
+      <p class="eyebrow item-type"></p>
+      <h2 class="item-name"></h2>
+      <p class="price item-price"></p>
+      <p class="description"></p>
+      <p class="eyebrow option-label"></p>
+      <div class="options"></div>
+      <button class="button big item-add" type="button">Add to basket</button>
+      <button class="button outline big item-buy" type="button">Buy now</button>
+      <details><summary>Product details</summary><p class="item-details"></p></details>
+      <details><summary>Delivery and returns</summary><p>Free UK delivery on orders over £50. Add your returns policy here.</p></details>
+      <details><summary>Size guide</summary><p class="item-guide"></p></details>
+    </div>
+  </div>
+</div>
+
+<!-- BASKET SIDEBAR -->
+<div class="shade"></div>
+<aside class="basket" aria-label="Basket">
+  <div class="basket-head"><h2>Your basket</h2><button class="close" type="button" aria-label="Close basket">&times;</button></div>
+  <ul class="items"></ul>
+  <div class="basket-foot">
+    <p class="total"><span>Subtotal</span><span class="sum">£0.00</span></p>
+    <p class="note"></p>
+    <button class="button" type="button">Checkout</button>
+  </div>
+</aside>
+
+<script>
+  // Opens and closes the menu on phones and tablets
+  document.querySelectorAll("header").forEach(function (header) {
+    var menu = header.querySelector(".menu-button");
+    function setMenu(open) {
+      header.classList.toggle("open", open);
+      menu.setAttribute("aria-expanded", open);
+      menu.textContent = open ? "Close" : "Menu";
+    }
+    menu.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
+    header.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setMenu(false); });
+    });
+  });
+  // Search and Account have no pages yet, so they stay where you are
+  document.querySelectorAll('.tools a[href="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) { e.preventDefault(); });
+  });
+
+  // Basket sidebar
+  var basket = {};  // product name: { price, qty }
+
+  function showBasket(open) { document.body.classList.toggle("basket-open", open); }
+
+  function drawBasket() {
+    var list = document.querySelector(".items"), count = 0, sum = 0;
+    list.innerHTML = "";
+    Object.keys(basket).forEach(function (name) {
+      var item = basket[name];
+      count += item.qty;
+      sum += item.qty * item.price;
+      var li = document.createElement("li");
+      li.innerHTML = '<div class="ph"></div><div class="info"><strong></strong><p></p><div class="qty"><button type="button" aria-label="Remove one">&minus;</button><span></span><button type="button" aria-label="Add one">+</button></div></div>';
+      li.querySelector("strong").textContent = name;
+      li.querySelector("p").textContent = "£" + item.price.toFixed(2);
+      li.querySelector(".qty span").textContent = item.qty;
+      var buttons = li.querySelectorAll("button");
+      buttons[0].onclick = function () { changeQty(name, -1); };
+      buttons[1].onclick = function () { changeQty(name, 1); };
+      list.appendChild(li);
+    });
+    if (count === 0) list.innerHTML = '<li class="empty">Your basket is empty.</li>';
+    document.querySelectorAll(".basket-link").forEach(function (link) { link.textContent = "Basket (" + count + ")"; });
+    document.querySelector(".sum").textContent = "£" + sum.toFixed(2);
+    document.querySelector(".note").textContent = sum > 50 ? "You get free UK delivery." : "Free UK delivery on orders over £50.";
+  }
+
+  function changeQty(name, amount) {
+    basket[name].qty += amount;
+    if (basket[name].qty < 1) delete basket[name];
+    drawBasket();
+  }
+
+  // Product information, in the same order as the products on the store page
+  var products = [
+    { name: "Street Logo Deck", price: 55, type: "Decks", label: "Width", options: ["7.75\"", "8.0\"", "8.25\"", "8.5\"", "8.75\""], start: 1,
+      text: "A street deck with the POSER! logo, made for everyday skating.", details: "Add the wood, shape and concave details here.", guide: "Narrower decks flip more easily. Wider decks give you a steadier landing." },
+    { name: "Heavyweight Hoodie", price: 60, type: "Clothing", label: "Size", options: ["XS", "S", "M", "L", "XL"], start: 2,
+      text: "A thick, relaxed hoodie for cold sessions.", details: "Add the fabric and washing instructions here.", guide: "Add chest and length measurements for each size here." },
+    { name: "52mm Park Wheels", price: 32, type: "Wheels", label: "Hardness", options: ["95A", "97A", "99A", "101A", "103A"], start: 3,
+      text: "A set of four 52mm wheels for parks and smooth streets.", details: "Add the wheel width and material here.", guide: "A higher number means a harder wheel." },
+    { name: "Everyday Cap", price: 22, type: "Accessories", label: "Colour", options: ["Black", "White", "Grey", "Navy", "Green"], start: 0,
+      text: "A simple cap with the POSER! logo on the front.", details: "Add the fabric and fit details here.", guide: "One size, with an adjustable strap." }
+  ];
+  var current = 0, option = "";
+
+  function addToBasket(index, choice) {
+    var product = products[index];
+    var name = product.name + " (" + choice + ")";
+    if (!basket[name]) basket[name] = { price: product.price, qty: 0 };
+    basket[name].qty += 1;
+    drawBasket();
+    showBasket(true);
+  }
+
+  // The buttons on the store page add the standard option
+  document.querySelectorAll(".add").forEach(function (button, i) {
+    button.addEventListener("click", function () { addToBasket(i, products[i].options[products[i].start]); });
+  });
+
+  function set(selector, text) { document.querySelector(selector).textContent = text; }
+
+  function select(buttons, chosen) {
+    buttons.forEach(function (b) { b.classList.toggle("selected", b === chosen); });
+  }
+
+  var thumbs = document.querySelectorAll(".thumbs button");
+  thumbs.forEach(function (thumb) {
+    thumb.addEventListener("click", function () {
+      select(thumbs, thumb);
+      set(".main-image span", thumb.dataset.view + " image");
+    });
+  });
+
+  // Shows the product page when the address ends in #item-0, #item-1 and so on
+  function showItem() {
+    var match = location.hash.match(/^#item-([0-3])$/);
+    var page = document.getElementById("item");
+    page.classList.toggle("open", !!match);
+    if (!match) return;
+    current = Number(match[1]);
+    var product = products[current];
+    set(".item-type", product.type);
+    set(".item-name", product.name);
+    set(".item-price", "£" + product.price.toFixed(2));
+    set(".description", product.text);
+    set(".option-label", product.label);
+    set(".item-details", product.details);
+    set(".item-guide", product.guide);
+    set(".main-image span", "Product image");
+    select(thumbs, null);
+    var box = document.querySelector(".options");
+    box.innerHTML = "";
+    product.options.forEach(function (value, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = value;
+      b.onclick = function () { option = value; select(box.querySelectorAll("button"), b); };
+      box.appendChild(b);
+      if (i === product.start) b.onclick();
+    });
+    page.scrollTop = 0;
+  }
+  var cameFromStore = false;
+  window.addEventListener("hashchange", function () { cameFromStore = true; showItem(); });
+  document.querySelector(".item-back").addEventListener("click", function () {
+    if (cameFromStore) history.back();
+    else location.hash = "shop";
+  });
+  showItem();
+  document.querySelector(".item-add").addEventListener("click", function () { addToBasket(current, option); });
+  document.querySelector(".item-buy").addEventListener("click", function () { addToBasket(current, option); });
+
+  document.querySelectorAll(".basket-link").forEach(function (link) {
+    link.addEventListener("click", function (e) { e.preventDefault(); showBasket(true); });
+  });
+  document.querySelector(".close").addEventListener("click", function () { showBasket(false); });
+  document.querySelector(".shade").addEventListener("click", function () { showBasket(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") showBasket(false); });
+  drawBasket();
+
+  // Magazine pages: add more names (or image files) to this list
+  var pages = ["Magazine cover", "Page 2", "Page 3", "Page 4"];
+  var page = 0;
+  var back = document.querySelector(".mag-back"), next = document.querySelector(".mag-next");
+  function turnPage(amount) {
+    page += amount;
+    document.querySelector(".mag-page span").textContent = pages[page];
+    back.disabled = page === 0;
+    next.disabled = page === pages.length - 1;
+  }
+  back.addEventListener("click", function () { turnPage(-1); });
+  next.addEventListener("click", function () { turnPage(1); });
+
+  // Play and pause button for the background video
+  var video = document.querySelector(".hero-video");
+  var playButton = document.querySelector(".play");
+  function updateButton() {
+    playButton.innerHTML = video.paused ? "&#9654;" : "&#10074;&#10074;";
+    playButton.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
+  }
+  playButton.addEventListener("click", function () {
+    if (video.paused) video.play();
+    else video.pause();
+  });
+  video.addEventListener("play", updateButton);
+  video.addEventListener("pause", updateButton);
+  updateButton();
+</script>
+
+</body>
+</html>
