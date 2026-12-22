@@ -101,26 +101,12 @@
   /* Magazine page: hidden until "Read the latest issue" is clicked */
   #latest-issue { display: none; position: fixed; inset: 0; z-index: 20; background: #fff; overflow-y: auto; }
   #latest-issue:target { display: block; }
-  .mag-bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; background: #111; color: #fff; padding: 16px 30px; font-size: 13px; text-transform: uppercase; }
-  .mag-cover { background: #111; color: #fff; }
-  .mag-cover .wrap { display: grid; grid-template-columns: 1fr 380px; gap: 50px; align-items: center; padding-top: 50px; padding-bottom: 50px; }
-  .mag-cover h2 { font-size: clamp(48px, 10vw, 110px); font-style: italic; line-height: 0.95; margin: 12px 0 20px; }
-  .mag-cover p { line-height: 1.6; color: #ccc; }
-  .mag-cover .ph { aspect-ratio: 3 / 4; }
-  .mag-cover .eyebrow { color: #aaa; }
-  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 60px; }
-  .feature > .ph { aspect-ratio: 4 / 5; }
-  .feature h3 { font-size: 34px; text-transform: uppercase; margin: 10px 0 16px; }
-  .feature p { line-height: 1.7; color: #444; margin-bottom: 14px; }
-  .feature blockquote { font-size: 24px; font-weight: bold; font-style: italic; border-top: 3px solid #111; border-bottom: 3px solid #111; padding: 18px 0; margin-top: 22px; }
-  .contents { margin-top: 60px; padding-bottom: 60px; }
-  .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 3px solid #111; padding-top: 24px; }
-  .stories .ph { aspect-ratio: 4 / 3; margin-bottom: 12px; }
-  .stories p { font-size: 14px; color: #666; margin-top: 6px; line-height: 1.5; }
-  @media (max-width: 700px) {
-    .mag-cover .wrap, .feature, .stories { grid-template-columns: 1fr; }
-    .mag-bar { padding: 14px 18px; }
-  }
+  .mag-bar { background: #111; color: #fff; padding: 18px 30px; font-size: 13px; text-transform: uppercase; }
+  .viewer { display: flex; flex-direction: column; align-items: center; padding: 30px 20px; }
+  .viewer .ph { width: min(100%, 600px, calc((100vh - 200px) * 0.75)); aspect-ratio: 3 / 4; }
+  .pager { display: flex; gap: 16px; margin-top: 20px; }
+  .pager .button { width: 130px; }
+  .pager .button:disabled { opacity: 0.3; cursor: default; }
 
   .menu-button { display: none; background: none; border: 1px solid #777; color: #fff; padding: 10px 14px; font-size: 13px; text-transform: uppercase; cursor: pointer; }
 
@@ -286,38 +272,12 @@
 
 <!-- MAGAZINE PAGE -->
 <div id="latest-issue">
-  <div class="mag-bar"><a href="#magazine">&larr; Back to store</a><span>Issue 01</span></div>
-
-  <div class="mag-cover">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">The latest issue</p>
-        <h2>POSER!<br>MAG</h2>
-        <p>Rider interviews, street photography, trick tips and the spots worth travelling for.</p>
-      </div>
-      <div class="ph "><span>Magazine cover</span></div>
-    </div>
-  </div>
-
-  <div class="wrap">
-    <div class="feature">
-      <div class="ph "><span>Feature photo</span></div>
-      <div>
-        <p class="eyebrow">Cover story &middot; Page 06</p>
-        <h3>A day with the team</h3>
-        <p>We follow the POSER! riders from the first push of the morning to the last trick of the night.</p>
-        <p>Add your interview or article text here.</p>
-        <blockquote>Your pull quote goes here.</blockquote>
-      </div>
-    </div>
-
-    <div class="contents">
-      <h2 class="section-title">Also in this issue</h2>
-      <div class="stories">
-      <article><div class="ph "><span>Image</span></div><p class="eyebrow">Page 18</p><h4>After Dark</h4><p>A photo story from the streets once the lights come on.</p></article>
-      <article><div class="ph "><span>Image</span></div><p class="eyebrow">Page 26</p><h4>First Kickflip</h4><p>Simple tips for getting your board to flip and landing it.</p></article>
-      <article><div class="ph "><span>Image</span></div><p class="eyebrow">Page 34</p><h4>Spot Guide</h4><p>Where to skate this season, from parks to ledges.</p></article>
-      </div>
+  <div class="mag-bar"><a href="#magazine">Back to store</a></div>
+  <div class="viewer">
+    <div class="ph mag-page"><span>Magazine cover</span></div>
+    <div class="pager">
+      <button class="button mag-back" type="button" disabled>Back</button>
+      <button class="button mag-next" type="button">Next</button>
     </div>
   </div>
 </div>
@@ -398,6 +358,19 @@
   document.querySelector(".shade").addEventListener("click", function () { showBasket(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") showBasket(false); });
   drawBasket();
+
+  // Magazine pages: add more names (or image files) to this list
+  var pages = ["Magazine cover", "Page 2", "Page 3", "Page 4"];
+  var page = 0;
+  var back = document.querySelector(".mag-back"), next = document.querySelector(".mag-next");
+  function turnPage(amount) {
+    page += amount;
+    document.querySelector(".mag-page span").textContent = pages[page];
+    back.disabled = page === 0;
+    next.disabled = page === pages.length - 1;
+  }
+  back.addEventListener("click", function () { turnPage(-1); });
+  next.addEventListener("click", function () { turnPage(1); });
 </script>
 
 </body>
