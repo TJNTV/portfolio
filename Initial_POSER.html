@@ -73,13 +73,54 @@
   footer ul { list-style: none; line-height: 2; color: #555; }
   .legal { border-top: 1px solid #ddd; margin-top: 30px; padding-top: 20px; color: #777; text-align: center; }
 
+  .product { display: flex; flex-direction: column; }
+  .product .card { flex: 1; }
+  .add { margin-top: 10px; padding: 11px; font-size: 12px; }
+
+  /* Basket sidebar */
+  .shade { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.5); opacity: 0; visibility: hidden; transition: 0.3s; }
+  .basket { position: fixed; top: 0; right: 0; bottom: 0; z-index: 31; width: 380px; max-width: 100%; background: #fff; display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: 0.3s; }
+  body.basket-open { overflow: hidden; }
+  .basket-open .shade { opacity: 1; visibility: visible; }
+  .basket-open .basket { transform: none; visibility: visible; }
+  .basket-head { display: flex; justify-content: space-between; align-items: center; background: #111; color: #fff; padding: 16px 20px; }
+  .basket-head h2 { font-size: 16px; text-transform: uppercase; }
+  .close { background: none; border: 0; color: inherit; font-size: 26px; cursor: pointer; padding: 0 6px; }
+  .items { flex: 1; overflow-y: auto; padding: 0 20px; list-style: none; }
+  .items li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid #ddd; font-size: 14px; }
+  .items .ph { width: 70px; height: 70px; flex: none; }
+  .items .info { flex: 1; }
+  .items .empty { color: #777; border: 0; justify-content: center; padding: 40px 0; }
+  .qty { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+  .qty button { width: 28px; height: 28px; background: #fff; border: 1px solid #999; cursor: pointer; }
+  .basket-foot { padding: 20px; border-top: 1px solid #ddd; }
+  .total { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 8px; }
+  .note { font-size: 12px; color: #777; margin-bottom: 14px; }
+  .basket-foot .button { width: 100%; }
+
   /* Magazine page: hidden until "Read the latest issue" is clicked */
-  #latest-issue { display: none; position: fixed; inset: 0; z-index: 20; background: #fff; overflow-y: auto; padding: 30px; }
+  #latest-issue { display: none; position: fixed; inset: 0; z-index: 20; background: #fff; overflow-y: auto; }
   #latest-issue:target { display: block; }
-  .issue { max-width: 800px; margin: 0 auto; }
-  .issue h2 { margin: 24px 0 8px; text-transform: uppercase; }
-  .issue .cover { max-width: 360px; aspect-ratio: 3 / 4; margin-top: 20px; }
-  .issue li { margin: 8px 0 0 20px; }
+  .mag-bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; background: #111; color: #fff; padding: 16px 30px; font-size: 13px; text-transform: uppercase; }
+  .mag-cover { background: #111; color: #fff; }
+  .mag-cover .wrap { display: grid; grid-template-columns: 1fr 380px; gap: 50px; align-items: center; padding-top: 50px; padding-bottom: 50px; }
+  .mag-cover h2 { font-size: clamp(48px, 10vw, 110px); font-style: italic; line-height: 0.95; margin: 12px 0 20px; }
+  .mag-cover p { line-height: 1.6; color: #ccc; }
+  .mag-cover .ph { aspect-ratio: 3 / 4; }
+  .mag-cover .eyebrow { color: #aaa; }
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 60px; }
+  .feature > .ph { aspect-ratio: 4 / 5; }
+  .feature h3 { font-size: 34px; text-transform: uppercase; margin: 10px 0 16px; }
+  .feature p { line-height: 1.7; color: #444; margin-bottom: 14px; }
+  .feature blockquote { font-size: 24px; font-weight: bold; font-style: italic; border-top: 3px solid #111; border-bottom: 3px solid #111; padding: 18px 0; margin-top: 22px; }
+  .contents { margin-top: 60px; padding-bottom: 60px; }
+  .stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 3px solid #111; padding-top: 24px; }
+  .stories .ph { aspect-ratio: 4 / 3; margin-bottom: 12px; }
+  .stories p { font-size: 14px; color: #666; margin-top: 6px; line-height: 1.5; }
+  @media (max-width: 700px) {
+    .mag-cover .wrap, .feature, .stories { grid-template-columns: 1fr; }
+    .mag-bar { padding: 14px 18px; }
+  }
 
   .menu-button { display: none; background: none; border: 1px solid #777; color: #fff; padding: 10px 14px; font-size: 13px; text-transform: uppercase; cursor: pointer; }
 
@@ -131,7 +172,7 @@
     <div class="tools">
       <a href="#">Search</a>
       <a href="#">Account</a>
-      <a href="#">Basket (0)</a>
+      <a href="#" class="basket-link">Basket (0)</a>
     </div>
   </div>
 </header>
@@ -151,26 +192,34 @@
     <section id="shop">
       <h2 class="section-title">New Arrivals</h2>
       <div class="grid four">
+<div class="product">
       <a class="card" href="#">
         <div class="ph square"><span>Product image</span></div>
         <h3>Street Logo Deck 8.0"</h3>
         <p>£55.00</p>
       </a>
+<button class="button add" type="button">Add to basket</button></div>
+<div class="product">
       <a class="card" href="#">
         <div class="ph square"><span>Product image</span></div>
         <h3>Heavyweight Hoodie</h3>
         <p>£60.00</p>
       </a>
+<button class="button add" type="button">Add to basket</button></div>
+<div class="product">
       <a class="card" href="#">
         <div class="ph square"><span>Product image</span></div>
         <h3>52mm Park Wheels</h3>
         <p>£32.00</p>
       </a>
+<button class="button add" type="button">Add to basket</button></div>
+<div class="product">
       <a class="card" href="#">
         <div class="ph square"><span>Product image</span></div>
         <h3>Everyday Cap</h3>
         <p>£22.00</p>
       </a>
+<button class="button add" type="button">Add to basket</button></div>
       </div>
     </section>
 
@@ -237,20 +286,53 @@
 
 <!-- MAGAZINE PAGE -->
 <div id="latest-issue">
-  <div class="issue">
-    <a href="#magazine">&larr; Back to store</a>
-    <h2>Poser! Magazine: Issue 01</h2>
-    <p>The latest issue. Add your cover and pages here.</p>
-    <div class="ph cover"><span>Magazine cover</span></div>
-    <h2>Inside this issue</h2>
-    <ul>
-      <li>Rider interview: a day with the team</li>
-      <li>Photo story: skating after dark</li>
-      <li>Trick tips: getting your first kickflip</li>
-      <li>Spot guide: where to skate this season</li>
-    </ul>
+  <div class="mag-bar"><a href="#magazine">&larr; Back to store</a><span>Issue 01</span></div>
+
+  <div class="mag-cover">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">The latest issue</p>
+        <h2>POSER!<br>MAG</h2>
+        <p>Rider interviews, street photography, trick tips and the spots worth travelling for.</p>
+      </div>
+      <div class="ph "><span>Magazine cover</span></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="feature">
+      <div class="ph "><span>Feature photo</span></div>
+      <div>
+        <p class="eyebrow">Cover story &middot; Page 06</p>
+        <h3>A day with the team</h3>
+        <p>We follow the POSER! riders from the first push of the morning to the last trick of the night.</p>
+        <p>Add your interview or article text here.</p>
+        <blockquote>Your pull quote goes here.</blockquote>
+      </div>
+    </div>
+
+    <div class="contents">
+      <h2 class="section-title">Also in this issue</h2>
+      <div class="stories">
+      <article><div class="ph "><span>Image</span></div><p class="eyebrow">Page 18</p><h4>After Dark</h4><p>A photo story from the streets once the lights come on.</p></article>
+      <article><div class="ph "><span>Image</span></div><p class="eyebrow">Page 26</p><h4>First Kickflip</h4><p>Simple tips for getting your board to flip and landing it.</p></article>
+      <article><div class="ph "><span>Image</span></div><p class="eyebrow">Page 34</p><h4>Spot Guide</h4><p>Where to skate this season, from parks to ledges.</p></article>
+      </div>
+    </div>
   </div>
 </div>
+
+<!-- BASKET SIDEBAR -->
+<div class="shade"></div>
+<aside class="basket" aria-label="Basket">
+  <div class="basket-head"><h2>Your basket</h2><button class="close" type="button" aria-label="Close basket">&times;</button></div>
+  <ul class="items"></ul>
+  <div class="basket-foot">
+    <p class="total"><span>Subtotal</span><span class="sum">£0.00</span></p>
+    <p class="note"></p>
+    <button class="button" type="button">Checkout</button>
+  </div>
+</aside>
 
 <script>
   // Opens and closes the menu on phones and tablets
@@ -265,6 +347,57 @@
   document.querySelectorAll("header a").forEach(function (link) {
     link.addEventListener("click", function () { setMenu(false); });
   });
+
+  // Basket sidebar
+  var basket = {};  // product name: { price, qty }
+
+  function showBasket(open) { document.body.classList.toggle("basket-open", open); }
+
+  function drawBasket() {
+    var list = document.querySelector(".items"), count = 0, sum = 0;
+    list.innerHTML = "";
+    Object.keys(basket).forEach(function (name) {
+      var item = basket[name];
+      count += item.qty;
+      sum += item.qty * item.price;
+      var li = document.createElement("li");
+      li.innerHTML = '<div class="ph"></div><div class="info"><strong></strong><p></p><div class="qty"><button type="button" aria-label="Remove one">&minus;</button><span></span><button type="button" aria-label="Add one">+</button></div></div>';
+      li.querySelector("strong").textContent = name;
+      li.querySelector("p").textContent = "£" + item.price.toFixed(2);
+      li.querySelector(".qty span").textContent = item.qty;
+      var buttons = li.querySelectorAll("button");
+      buttons[0].onclick = function () { changeQty(name, -1); };
+      buttons[1].onclick = function () { changeQty(name, 1); };
+      list.appendChild(li);
+    });
+    if (count === 0) list.innerHTML = '<li class="empty">Your basket is empty.</li>';
+    document.querySelector(".basket-link").textContent = "Basket (" + count + ")";
+    document.querySelector(".sum").textContent = "£" + sum.toFixed(2);
+    document.querySelector(".note").textContent = sum > 50 ? "You get free UK delivery." : "Free UK delivery on orders over £50.";
+  }
+
+  function changeQty(name, amount) {
+    basket[name].qty += amount;
+    if (basket[name].qty < 1) delete basket[name];
+    drawBasket();
+  }
+
+  document.querySelectorAll(".add").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var product = button.parentElement;
+      var name = product.querySelector("h3").textContent;
+      var price = Number(product.querySelector(".card p").textContent.replace("£", ""));
+      if (!basket[name]) basket[name] = { price: price, qty: 0 };
+      basket[name].qty += 1;
+      drawBasket();
+      showBasket(true);
+    });
+  });
+  document.querySelector(".basket-link").addEventListener("click", function (e) { e.preventDefault(); showBasket(true); });
+  document.querySelector(".close").addEventListener("click", function () { showBasket(false); });
+  document.querySelector(".shade").addEventListener("click", function () { showBasket(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") showBasket(false); });
+  drawBasket();
 </script>
 
 </body>
