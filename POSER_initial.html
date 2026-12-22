@@ -108,6 +108,34 @@
   .pager .button { width: 130px; }
   .pager .button:disabled { opacity: 0.3; cursor: default; }
 
+  .outline { background: #fff; color: #111; border: 1px solid #111; }
+  .view { margin-top: 10px; padding: 10px; font-size: 12px; }
+
+  /* Product page */
+  #item { display: none; position: fixed; inset: 0; z-index: 20; background: #fff; overflow-y: auto; }
+  #item.open { display: block; }
+  .item-back { display: inline-block; margin-top: 24px; padding: 11px 28px; font-size: 12px; }
+  .wrap.item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding-top: 24px; padding-bottom: 60px; }
+  .main-image { aspect-ratio: 1 / 1; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .thumbs button { padding: 0; border: 0; background: none; cursor: pointer; }
+  .thumbs .ph { aspect-ratio: 3 / 2; }
+  .thumbs .selected .ph { border: 2px solid #111; }
+  .item-grid h2 { font-size: 32px; text-transform: uppercase; margin: 10px 0; }
+  .price { font-size: 20px; font-weight: bold; padding-bottom: 18px; border-bottom: 1px solid #ccc; }
+  .description { color: #555; line-height: 1.6; margin: 18px 0; }
+  .options { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 20px; }
+  .options button { min-width: 58px; height: 44px; padding: 0 8px; background: #fff; border: 1px solid #888; cursor: pointer; }
+  .options .selected { background: #111; color: #fff; border-color: #111; }
+  .item-grid .big { width: 100%; padding: 18px; margin-bottom: 16px; font-size: 14px; }
+  details { border-bottom: 1px solid #ddd; padding: 15px 0; font-size: 14px; }
+  details:first-of-type { border-top: 1px solid #ddd; margin-top: 10px; }
+  summary { cursor: pointer; font-weight: bold; }
+  details p { color: #555; line-height: 1.6; margin-top: 10px; }
+  @media (max-width: 800px) {
+    .wrap.item-grid { grid-template-columns: 1fr; gap: 28px; padding-top: 18px; }
+  }
+
   .menu-button { display: none; background: none; border: 1px solid #777; color: #fff; padding: 10px 14px; font-size: 13px; text-transform: uppercase; cursor: pointer; }
 
   /* Tablets and phones: the links move into a Menu button */
@@ -181,9 +209,10 @@
 <div class="product">
       <a class="card" href="#">
         <div class="ph square"><span>Product image</span></div>
-        <h3>Street Logo Deck 8.0"</h3>
+        <h3>Street Logo Deck</h3>
         <p>£55.00</p>
       </a>
+<a class="button outline view" href="#item-0">View item</a>
 <button class="button add" type="button">Add to basket</button></div>
 <div class="product">
       <a class="card" href="#">
@@ -191,6 +220,7 @@
         <h3>Heavyweight Hoodie</h3>
         <p>£60.00</p>
       </a>
+<a class="button outline view" href="#item-1">View item</a>
 <button class="button add" type="button">Add to basket</button></div>
 <div class="product">
       <a class="card" href="#">
@@ -198,6 +228,7 @@
         <h3>52mm Park Wheels</h3>
         <p>£32.00</p>
       </a>
+<a class="button outline view" href="#item-2">View item</a>
 <button class="button add" type="button">Add to basket</button></div>
 <div class="product">
       <a class="card" href="#">
@@ -205,6 +236,7 @@
         <h3>Everyday Cap</h3>
         <p>£22.00</p>
       </a>
+<a class="button outline view" href="#item-3">View item</a>
 <button class="button add" type="button">Add to basket</button></div>
       </div>
     </section>
@@ -282,6 +314,49 @@
   </div>
 </div>
 
+<!-- PRODUCT PAGE: opened by the "View item" buttons -->
+<div id="item">
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">POSER!</a>
+    <button class="menu-button" aria-expanded="false">Menu</button>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#shop">Decks</a>
+      <a href="#shop">Clothing</a>
+      <a href="#shop">Accessories</a>
+      <a href="#magazine">Magazine</a>
+      <a href="#more">Team</a>
+    </nav>
+    <div class="tools">
+      <a href="#">Search</a>
+      <a href="#">Account</a>
+      <a href="#" class="basket-link">Basket (0)</a>
+    </div>
+  </div>
+</header>
+  <div class="wrap"><button class="button outline item-back" type="button">Back</button></div>
+  <div class="wrap item-grid">
+    <div>
+      <div class="ph main-image"><span>Product image</span></div>
+      <div class="thumbs"><button type="button" data-view="Front"><div class="ph "><span>View 1</span></div></button><button type="button" data-view="Back"><div class="ph "><span>View 2</span></div></button><button type="button" data-view="Detail"><div class="ph "><span>View 3</span></div></button></div>
+    </div>
+    <div>
+      <p class="eyebrow item-type"></p>
+      <h2 class="item-name"></h2>
+      <p class="price item-price"></p>
+      <p class="description"></p>
+      <p class="eyebrow option-label"></p>
+      <div class="options"></div>
+      <button class="button big item-add" type="button">Add to basket</button>
+      <button class="button outline big item-buy" type="button">Buy now</button>
+      <details><summary>Product details</summary><p class="item-details"></p></details>
+      <details><summary>Delivery and returns</summary><p>Free UK delivery on orders over £50. Add your returns policy here.</p></details>
+      <details><summary>Size guide</summary><p class="item-guide"></p></details>
+    </div>
+  </div>
+</div>
+
 <!-- BASKET SIDEBAR -->
 <div class="shade"></div>
 <aside class="basket" aria-label="Basket">
@@ -296,16 +371,21 @@
 
 <script>
   // Opens and closes the menu on phones and tablets
-  var header = document.querySelector("header");
-  var menu = document.querySelector(".menu-button");
-  function setMenu(open) {
-    header.classList.toggle("open", open);
-    menu.setAttribute("aria-expanded", open);
-    menu.textContent = open ? "Close" : "Menu";
-  }
-  menu.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
-  document.querySelectorAll("header a").forEach(function (link) {
-    link.addEventListener("click", function () { setMenu(false); });
+  document.querySelectorAll("header").forEach(function (header) {
+    var menu = header.querySelector(".menu-button");
+    function setMenu(open) {
+      header.classList.toggle("open", open);
+      menu.setAttribute("aria-expanded", open);
+      menu.textContent = open ? "Close" : "Menu";
+    }
+    menu.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
+    header.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setMenu(false); });
+    });
+  });
+  // Search and Account have no pages yet, so they stay where you are
+  document.querySelectorAll('.tools a[href="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) { e.preventDefault(); });
   });
 
   // Basket sidebar
@@ -331,7 +411,7 @@
       list.appendChild(li);
     });
     if (count === 0) list.innerHTML = '<li class="empty">Your basket is empty.</li>';
-    document.querySelector(".basket-link").textContent = "Basket (" + count + ")";
+    document.querySelectorAll(".basket-link").forEach(function (link) { link.textContent = "Basket (" + count + ")"; });
     document.querySelector(".sum").textContent = "£" + sum.toFixed(2);
     document.querySelector(".note").textContent = sum > 50 ? "You get free UK delivery." : "Free UK delivery on orders over £50.";
   }
@@ -342,18 +422,89 @@
     drawBasket();
   }
 
-  document.querySelectorAll(".add").forEach(function (button) {
-    button.addEventListener("click", function () {
-      var product = button.parentElement;
-      var name = product.querySelector("h3").textContent;
-      var price = Number(product.querySelector(".card p").textContent.replace("£", ""));
-      if (!basket[name]) basket[name] = { price: price, qty: 0 };
-      basket[name].qty += 1;
-      drawBasket();
-      showBasket(true);
+  // Product information, in the same order as the products on the store page
+  var products = [
+    { name: "Street Logo Deck", price: 55, type: "Decks", label: "Width", options: ["7.75\"", "8.0\"", "8.25\"", "8.5\"", "8.75\""], start: 1,
+      text: "A street deck with the POSER! logo, made for everyday skating.", details: "Add the wood, shape and concave details here.", guide: "Narrower decks flip more easily. Wider decks give you a steadier landing." },
+    { name: "Heavyweight Hoodie", price: 60, type: "Clothing", label: "Size", options: ["XS", "S", "M", "L", "XL"], start: 2,
+      text: "A thick, relaxed hoodie for cold sessions.", details: "Add the fabric and washing instructions here.", guide: "Add chest and length measurements for each size here." },
+    { name: "52mm Park Wheels", price: 32, type: "Wheels", label: "Hardness", options: ["95A", "97A", "99A", "101A", "103A"], start: 3,
+      text: "A set of four 52mm wheels for parks and smooth streets.", details: "Add the wheel width and material here.", guide: "A higher number means a harder wheel." },
+    { name: "Everyday Cap", price: 22, type: "Accessories", label: "Colour", options: ["Black", "White", "Grey", "Navy", "Green"], start: 0,
+      text: "A simple cap with the POSER! logo on the front.", details: "Add the fabric and fit details here.", guide: "One size, with an adjustable strap." }
+  ];
+  var current = 0, option = "";
+
+  function addToBasket(index, choice) {
+    var product = products[index];
+    var name = product.name + " (" + choice + ")";
+    if (!basket[name]) basket[name] = { price: product.price, qty: 0 };
+    basket[name].qty += 1;
+    drawBasket();
+    showBasket(true);
+  }
+
+  // The buttons on the store page add the standard option
+  document.querySelectorAll(".add").forEach(function (button, i) {
+    button.addEventListener("click", function () { addToBasket(i, products[i].options[products[i].start]); });
+  });
+
+  function set(selector, text) { document.querySelector(selector).textContent = text; }
+
+  function select(buttons, chosen) {
+    buttons.forEach(function (b) { b.classList.toggle("selected", b === chosen); });
+  }
+
+  var thumbs = document.querySelectorAll(".thumbs button");
+  thumbs.forEach(function (thumb) {
+    thumb.addEventListener("click", function () {
+      select(thumbs, thumb);
+      set(".main-image span", thumb.dataset.view + " image");
     });
   });
-  document.querySelector(".basket-link").addEventListener("click", function (e) { e.preventDefault(); showBasket(true); });
+
+  // Shows the product page when the address ends in #item-0, #item-1 and so on
+  function showItem() {
+    var match = location.hash.match(/^#item-([0-3])$/);
+    var page = document.getElementById("item");
+    page.classList.toggle("open", !!match);
+    if (!match) return;
+    current = Number(match[1]);
+    var product = products[current];
+    set(".item-type", product.type);
+    set(".item-name", product.name);
+    set(".item-price", "£" + product.price.toFixed(2));
+    set(".description", product.text);
+    set(".option-label", product.label);
+    set(".item-details", product.details);
+    set(".item-guide", product.guide);
+    set(".main-image span", "Product image");
+    select(thumbs, null);
+    var box = document.querySelector(".options");
+    box.innerHTML = "";
+    product.options.forEach(function (value, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = value;
+      b.onclick = function () { option = value; select(box.querySelectorAll("button"), b); };
+      box.appendChild(b);
+      if (i === product.start) b.onclick();
+    });
+    page.scrollTop = 0;
+  }
+  var cameFromStore = false;
+  window.addEventListener("hashchange", function () { cameFromStore = true; showItem(); });
+  document.querySelector(".item-back").addEventListener("click", function () {
+    if (cameFromStore) history.back();
+    else location.hash = "shop";
+  });
+  showItem();
+  document.querySelector(".item-add").addEventListener("click", function () { addToBasket(current, option); });
+  document.querySelector(".item-buy").addEventListener("click", function () { addToBasket(current, option); });
+
+  document.querySelectorAll(".basket-link").forEach(function (link) {
+    link.addEventListener("click", function (e) { e.preventDefault(); showBasket(true); });
+  });
   document.querySelector(".close").addEventListener("click", function () { showBasket(false); });
   document.querySelector(".shade").addEventListener("click", function () { showBasket(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") showBasket(false); });
