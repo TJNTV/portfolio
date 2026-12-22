@@ -40,6 +40,7 @@
   .hero { position: relative; height: 560px; }
   .hero > .hero-bg { position: absolute; inset: 0; align-items: flex-start; padding-top: 30px; }
   .hero-centre { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 280px; height: 280px; }
+  img.hero-centre { object-fit: contain; }
   .play { position: absolute; left: 30px; bottom: 30px; width: 40px; height: 40px; background: #fff; border: 1px solid #999; cursor: pointer; font-size: 16px; }
 
   /* 2 and 4. Card grids */
@@ -196,7 +197,7 @@
   <!-- 1. HERO: replace the background with a <video> and the centre box with your logo -->
   <div class="hero">
     <div class="ph hero-bg"><span>Background video</span></div>
-    <div class="ph hero-centre"><span>Logo / hero image</span></div>
+    <img class="hero-centre" src="media/logo-spin.gif" alt="POSER! spinning logo">
     <button class="play" aria-label="Play video">&#9654;</button>
   </div>
 
