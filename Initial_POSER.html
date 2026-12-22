@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POSER! Skateboarding | Store</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #111; background: #fff; }
+  button, input { font-family: Arial, Helvetica, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { opacity: 0.7; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 30px; }
+
+  /* Header */
+  header { background: #111; color: #fff; position: sticky; top: 0; z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 14px 30px; }
+  .logo { font-style: italic; font-weight: bold; font-size: 20px; letter-spacing: 3px; }
+  nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; text-transform: uppercase; }
+  .tools { display: flex; gap: 18px; font-size: 13px; text-transform: uppercase; }
+
+  /* Centre the header links on desktop */
+  .bar { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .tools { justify-self: end; }
+
+  /* Image placeholders: swap these for <img> or <video> later */
+  .ph {
+    display: flex; align-items: center; justify-content: center;
+    background-color: #e4e4e4; border: 1px solid #ccc; color: #666; font-size: 13px;
+    background-image:
+      linear-gradient(to top right, transparent calc(50% - 1px), #bbb, transparent calc(50% + 1px)),
+      linear-gradient(to top left, transparent calc(50% - 1px), #bbb, transparent calc(50% + 1px));
+  }
+  .ph span { background: #e4e4e4; padding: 4px 8px; }
+  .square { aspect-ratio: 1 / 1; }
+  .wide { aspect-ratio: 17 / 10; }
+
+  /* 1. Hero */
+  .hero { position: relative; height: 560px; }
+  .hero > .hero-bg { position: absolute; inset: 0; align-items: flex-start; padding-top: 30px; }
+  .hero-centre { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 280px; height: 280px; }
+  .play { position: absolute; left: 30px; bottom: 30px; width: 40px; height: 40px; background: #fff; border: 1px solid #999; cursor: pointer; font-size: 16px; }
+
+  /* 2 and 4. Card grids */
+  .grid { display: grid; gap: 20px; }
+  .four { grid-template-columns: repeat(4, 1fr); }
+  .three { grid-template-columns: repeat(3, 1fr); }
+  section { padding-top: 50px; scroll-margin-top: 60px; }
+  .section-title { font-size: 18px; text-transform: uppercase; margin-bottom: 18px; }
+  .card h3 { font-size: 15px; margin-top: 10px; }
+  .card p { font-size: 13px; color: #777; margin-top: 4px; }
+
+  /* 3. Magazine */
+  .magazine { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .magazine > .ph { aspect-ratio: 6 / 5; }
+  .eyebrow { color: #777; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; }
+  .magazine h2 { font-size: 40px; text-transform: uppercase; margin: 10px 0 16px; line-height: 1.1; }
+  .magazine p.body { color: #555; line-height: 1.6; margin-bottom: 20px; }
+  .button { display: block; background: #111; color: #fff; text-align: center; padding: 14px; border: 0; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+
+  /* 5. Newsletter */
+  .newsletter { background: #e6e6e6; text-align: center; padding: 40px 20px; margin-top: 40px; }
+  .newsletter p { margin: 8px 0 16px; color: #555; font-size: 14px; }
+  .newsletter input { width: 260px; max-width: 100%; padding: 10px; border: 1px solid #aaa; }
+  .newsletter .button { display: inline-block; padding: 11px 20px; }
+
+  /* Footer */
+  .strip { text-align: center; font-size: 12px; text-transform: uppercase; padding: 8px; border-bottom: 1px solid #ccc; }
+  footer { padding: 36px 0 24px; font-size: 13px; }
+  .columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  footer h4 { text-transform: uppercase; margin-bottom: 10px; }
+  footer ul { list-style: none; line-height: 2; color: #555; }
+  .legal { border-top: 1px solid #ddd; margin-top: 30px; padding-top: 20px; color: #777; text-align: center; }
+
+  /* Magazine page: hidden until "Read the latest issue" is clicked */
+  #latest-issue { display: none; position: fixed; inset: 0; z-index: 20; background: #fff; overflow-y: auto; padding: 30px; }
+  #latest-issue:target { display: block; }
+  .issue { max-width: 800px; margin: 0 auto; }
+  .issue h2 { margin: 24px 0 8px; text-transform: uppercase; }
+  .issue .cover { max-width: 360px; aspect-ratio: 3 / 4; margin-top: 20px; }
+  .issue li { margin: 8px 0 0 20px; }
+
+  .menu-button { display: none; background: none; border: 1px solid #777; color: #fff; padding: 10px 14px; font-size: 13px; text-transform: uppercase; cursor: pointer; }
+
+  /* Tablets and phones: the links move into a Menu button */
+  @media (max-width: 1100px) {
+    .bar { display: flex; padding: 12px 20px; }
+    .menu-button { display: block; }
+    nav, .tools { display: none; width: 100%; flex-direction: column; gap: 0; }
+    header.open nav, header.open .tools { display: flex; }
+    header.open { max-height: 100vh; overflow-y: auto; }
+    nav a, .tools a { text-align: center; padding: 13px 0; border-top: 1px solid #333; }
+    footer li a { display: inline-block; padding: 5px 0; }
+    .newsletter input { font-size: 16px; }
+    .hero { height: 460px; }
+    .magazine { gap: 28px; }
+    .magazine h2 { font-size: 30px; }
+  }
+
+  /* Small tablets */
+  @media (max-width: 800px) {
+    .four, .columns { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Phones */
+  @media (max-width: 600px) {
+    .wrap { padding: 0 18px; }
+    .three, .magazine { grid-template-columns: 1fr; }
+    .hero { height: 380px; }
+    .hero-centre { width: 190px; height: 190px; }
+    .play { left: 18px; bottom: 18px; width: 44px; height: 44px; }
+    .newsletter input, .newsletter .button { display: block; width: 100%; margin-top: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#top">POSER!</a>
+    <button class="menu-button" aria-expanded="false">Menu</button>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#shop">Decks</a>
+      <a href="#shop">Clothing</a>
+      <a href="#shop">Accessories</a>
+      <a href="#magazine">Magazine</a>
+      <a href="#more">Team</a>
+    </nav>
+    <div class="tools">
+      <a href="#">Search</a>
+      <a href="#">Account</a>
+      <a href="#">Basket (0)</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. HERO: replace the background with a <video> and the centre box with your logo -->
+  <div class="hero">
+    <div class="ph hero-bg"><span>Background video</span></div>
+    <div class="ph hero-centre"><span>Logo / hero image</span></div>
+    <button class="play" aria-label="Play video">&#9654;</button>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 2. PRODUCTS -->
+    <section id="shop">
+      <h2 class="section-title">New Arrivals</h2>
+      <div class="grid four">
+      <a class="card" href="#">
+        <div class="ph square"><span>Product image</span></div>
+        <h3>Street Logo Deck 8.0"</h3>
+        <p>£55.00</p>
+      </a>
+      <a class="card" href="#">
+        <div class="ph square"><span>Product image</span></div>
+        <h3>Heavyweight Hoodie</h3>
+        <p>£60.00</p>
+      </a>
+      <a class="card" href="#">
+        <div class="ph square"><span>Product image</span></div>
+        <h3>52mm Park Wheels</h3>
+        <p>£32.00</p>
+      </a>
+      <a class="card" href="#">
+        <div class="ph square"><span>Product image</span></div>
+        <h3>Everyday Cap</h3>
+        <p>£22.00</p>
+      </a>
+      </div>
+    </section>
+
+    <!-- 3. MAGAZINE -->
+    <section id="magazine" class="magazine">
+      <div class="ph "><span>Magazine cover / spread</span></div>
+      <div>
+        <p class="eyebrow">Poser! Magazine &middot; Issue 01</p>
+        <h2>See the latest issue</h2>
+        <p class="body">Rider interviews, street photography, new tricks and the spots worth travelling for. Our magazine covers the people and places that keep skateboarding moving.</p>
+        <a class="button" href="#latest-issue">Read the latest issue</a>
+      </div>
+    </section>
+
+    <!-- 4. FEATURES -->
+    <section id="more">
+      <h2 class="section-title">More From Poser!</h2>
+      <div class="grid three">
+      <a class="card" href="#">
+        <div class="ph wide"><span>Image</span></div>
+        <h3>Meet the Team</h3>
+        <p>Watch our riders</p>
+      </a>
+      <a class="card" href="#">
+        <div class="ph wide"><span>Image</span></div>
+        <h3>Deck Guide</h3>
+        <p>Find your size</p>
+      </a>
+      <a class="card" href="#">
+        <div class="ph wide"><span>Image</span></div>
+        <h3>Local Spots</h3>
+        <p>Where we skate</p>
+      </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 5. NEWSLETTER -->
+  <div class="newsletter">
+    <h2>Join the Crew</h2>
+    <p>Get news on new drops, events and magazine issues.</p>
+    <form onsubmit="return false">
+      <input type="email" placeholder="Your email address" aria-label="Email address">
+      <button class="button" type="submit">Sign up</button>
+    </form>
+  </div>
+
+</main>
+
+<div class="strip">Free UK delivery on orders over £50</div>
+
+<footer>
+  <div class="wrap">
+    <div class="columns">
+      <div><h4>Shop</h4><ul><li><a href="#shop">Decks</a></li><li><a href="#shop">Wheels &amp; Trucks</a></li><li><a href="#shop">Clothing</a></li><li><a href="#shop">Accessories</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="#">Contact Us</a></li></ul></div>
+      <div><h4>About</h4><ul><li><a href="#">Our Story</a></li><li><a href="#more">The Team</a></li><li><a href="#magazine">Magazine</a></li><li><a href="#">Stockists</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">TikTok</a></li></ul></div>
+    </div>
+    <p class="legal">&copy; 2026 Poser! Skateboarding &middot; Privacy Policy &middot; Terms &amp; Conditions</p>
+  </div>
+</footer>
+
+<!-- MAGAZINE PAGE -->
+<div id="latest-issue">
+  <div class="issue">
+    <a href="#magazine">&larr; Back to store</a>
+    <h2>Poser! Magazine: Issue 01</h2>
+    <p>The latest issue. Add your cover and pages here.</p>
+    <div class="ph cover"><span>Magazine cover</span></div>
+    <h2>Inside this issue</h2>
+    <ul>
+      <li>Rider interview: a day with the team</li>
+      <li>Photo story: skating after dark</li>
+      <li>Trick tips: getting your first kickflip</li>
+      <li>Spot guide: where to skate this season</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // Opens and closes the menu on phones and tablets
+  var header = document.querySelector("header");
+  var menu = document.querySelector(".menu-button");
+  function setMenu(open) {
+    header.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", open);
+    menu.textContent = open ? "Close" : "Menu";
+  }
+  menu.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
+  document.querySelectorAll("header a").forEach(function (link) {
+    link.addEventListener("click", function () { setMenu(false); });
+  });
+</script>
+
+</body>
+</html>
